@@ -1,7 +1,7 @@
 name: CI
 
 # Runs on pull requests (and pushes to non-main branches): type-check, build,
-# verify visualizations, and fail on any broken internal link.
+# and fail on any broken internal link.
 
 on:
   pull_request:
@@ -33,9 +33,6 @@ jobs:
 
       - name: Type-check (astro check)
         run: npm run check
-
-      - name: Visualization smoke test
-        run: npm run viz-test
 
       - name: Code-runner unit test (hermetic — fetch is mocked, no API calls)
         run: npm run runner-test

@@ -2,7 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProblemCard from "../../components/ProblemCard.astro";
 import { href } from "../../lib/url";
-import { PATTERNS, VISUALIZATIONS } from "../../lib/patterns";
+import { PATTERNS } from "../../lib/patterns";
 import { getProblemsByPattern } from "../../lib/content";
 import { breadcrumbLd } from "../../lib/seo";
 
@@ -11,9 +11,6 @@ export function getStaticPaths() {
 }
 const { pattern } = Astro.props;
 const problems = getProblemsByPattern(pattern.name);
-const vizMetas = pattern.vizIds
-  .map((id) => VISUALIZATIONS.find((v) => v.id === id))
-  .filter((v): v is NonNullable<typeof v> => Boolean(v));
 const byDiff = { Easy: 0, Medium: 0, Hard: 0, Unknown: 0 } as Record<string, number>;
 for (const p of problems) byDiff[p.difficulty]++;
 const jsonLd = breadcrumbLd([
@@ -38,19 +35,6 @@ const jsonLd = breadcrumbLd([
     </div>
   </header>
 
-  {vizMetas.length > 0 && (
-    <section class="mb-8">
-      <h2 class="font-semibold mb-3">Visualize it</h2>
-      <div class="grid gap-4">
-        {vizMetas.map((v) => (
-          <div>
-            <p class="text-sm muted mb-1.5"><strong class="text-[var(--text)]">{v.title}</strong> — {v.blurb}</p>
-            <div data-viz-mount={v.id}></div>
-          </div>
-        ))}
-      </div>
-    </section>
-  )}
 
   <section>
     <h2 class="font-semibold mb-3">Problems</h2>
@@ -62,7 +46,4 @@ const jsonLd = breadcrumbLd([
   </section>
 </BaseLayout>
 
-<script>
-  import { mountViz } from "../../scripts/viz-loader.ts";
-  document.querySelectorAll<HTMLElement>("[data-viz-mount]").forEach((el) => mountViz(el, el.dataset.vizMount!));
-</script>
+

@@ -220,7 +220,6 @@ html.dark .astro-code span[style*="6A737D"] {
 /* Reserve vertical space for a visualization before its JS mounts, so the
    insert doesn't shift the page (cuts CLS). Applies only while the mount point
    is still empty; once the viz renders, natural height takes over. */
-[data-viz-mount]:empty { min-height: 380px; display: block; }
 
 /* Visualization controls */
 .viz {

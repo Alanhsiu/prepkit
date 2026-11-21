@@ -6,7 +6,6 @@ import DifficultyBadge from "../../components/DifficultyBadge.astro";
 import ProgressControls from "../../components/ProgressControls.astro";
 import { getProblems } from "../../lib/content";
 import { href, slugify } from "../../lib/url";
-import { CATEGORY_VIZ } from "../../lib/patterns";
 import { renderMarkdown } from "../../lib/markdown";
 import { buildDriver } from "../../lib/driver";
 import { articleLd, breadcrumbLd } from "../../lib/seo";
@@ -27,7 +26,6 @@ const { problem: p, prev, next } = Astro.props;
 const related = getProblems()
   .filter((q) => q.routeSlug !== p.routeSlug && q.patterns.some((x) => p.patterns.includes(x)))
   .slice(0, 6);
-const vizIds = p.patterns.flatMap((pat) => CATEGORY_VIZ[pat] ?? []);
 const sourceLabel = p.aiGenerated ? "Standard solution only" : p.source === "neetcode" ? "NeetCode 150" : "Misc";
 const approachHtml = p.standard?.approach ? await renderMarkdown(p.standard.approach) : "";
 // Run the playground against whichever solution we show first.
@@ -112,12 +110,6 @@ const jsonLd = [
     </section>
   )}
 
-  {vizIds.length > 0 && (
-    <section class="mb-6" id="viz-embed">
-      <h2 class="font-semibold mb-2">Visualize the pattern</h2>
-      <div data-viz-mount={vizIds[0]}></div>
-    </section>
-  )}
 
   <!-- (b) My Solution: my original note/code, where I have one -->
   {p.mySolution && (
@@ -177,9 +169,3 @@ const jsonLd = [
   </nav>
 </BaseLayout>
 
-<script>
-  import { mountViz } from "../../scripts/viz-loader.ts";
-  document.querySelectorAll<HTMLElement>("[data-viz-mount]").forEach((el) => {
-    mountViz(el, el.dataset.vizMount!);
-  });
-</script>

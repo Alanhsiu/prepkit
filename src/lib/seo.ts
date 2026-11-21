@@ -7,14 +7,13 @@
 //     OG-image route, the RSS feed, and per-page structured data.
 import { getProblems, getCheatsheets, getReference } from "./content";
 import { PATTERNS } from "./patterns";
-import { VISUALIZATIONS } from "./patterns";
 import { getNoteInfos, getSectionViews } from "./notes";
 import { sectionMeta, groupMeta, humanize } from "../data/sections";
 import { href } from "./url";
 
 export const SITE_NAME = "PrepKit";
 export const SITE_DESCRIPTION =
-  "A fast, searchable interview-prep platform: coding problems with canonical solutions you can run in the browser, interactive algorithm visualizations, system-design and behavioral notes, hands-on learning tracks, and cheat sheets — all extensible by dropping in a markdown file.";
+  "A fast, searchable interview-prep platform: coding problems with canonical solutions you can run in the browser, system-design and behavioral notes, hands-on learning tracks, and cheat sheets — all extensible by dropping in a markdown file.";
 export const SITE_URL = "https://alanhsiu.github.io";
 
 /** A page known to the site, used for OG images, RSS and structured data. */
@@ -26,7 +25,7 @@ export interface PageInfo {
   title: string;
   description: string;
   /** Coarse content type — drives OG styling + JSON-LD shape. */
-  kind: "home" | "section" | "problem" | "pattern" | "guide" | "cheatsheet" | "reference" | "viz";
+  kind: "home" | "section" | "problem" | "pattern" | "guide" | "cheatsheet" | "reference";
   /** Section label shown on the OG card (e.g. "Problem", "Guide · Temporal"). */
   eyebrow?: string;
 }
@@ -124,8 +123,7 @@ export async function getAllPages(): Promise<PageInfo[]> {
     { key: "index", url: href("/"), kind: "home", title: SITE_NAME, description: SITE_DESCRIPTION, eyebrow: "Interview prep" },
     { key: "problems", url: href("/problems"), kind: "section", title: "Problems", description: "Browse every solved problem with difficulty, pattern, and status filters.", eyebrow: "Coding Interview" },
     { key: "neetcode150", url: href("/neetcode150"), kind: "section", title: "NeetCode 150", description: "Structured index of all 150 NeetCode problems by pattern, with links to my notes and the official problems.", eyebrow: "Coding Interview" },
-    { key: "patterns", url: href("/patterns"), kind: "section", title: "Patterns", description: "The core data-structure & algorithm patterns, each with a blurb and an interactive visualization.", eyebrow: "Coding Interview" },
-    { key: "visualizations", url: href("/visualizations"), kind: "section", title: "Visualizations", description: "Interactive, animated visualizations of the core data-structure & algorithm patterns, with play/pause/step controls.", eyebrow: "Coding Interview" },
+    { key: "patterns", url: href("/patterns"), kind: "section", title: "Patterns", description: "The core data-structure & algorithm patterns, each with a description and related problems.", eyebrow: "Coding Interview" },
     { key: "playground", url: href("/playground"), kind: "section", title: "Playground", description: "Run C++, Python, and JavaScript in your browser — a scratchpad backed by a free public sandbox.", eyebrow: "Coding Interview" },
     { key: "cheatsheets", url: href("/cheatsheets"), kind: "section", title: "Cheat Sheets", description: "Topic cheat sheets across CS, EDA, GPU, and hardware.", eyebrow: "Coding Interview" },
     { key: "reference", url: href("/reference"), kind: "section", title: "C++ Reference", description: "Quick C++ STL reference notes — containers, iterators, and common usage.", eyebrow: "Coding Interview" },
@@ -158,8 +156,6 @@ export async function getAllPages(): Promise<PageInfo[]> {
     });
   }
 
-  // ---- visualizations gallery is a section; individual viz live on pattern pages ----
-  void VISUALIZATIONS;
 
   // ---- cheatsheets ----
   for (const c of getCheatsheets()) {

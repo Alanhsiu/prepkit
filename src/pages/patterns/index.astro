@@ -6,10 +6,10 @@ import { getProblemsByPattern } from "../../lib/content";
 
 const cards = PATTERNS.map((p) => ({ ...p, count: getProblemsByPattern(p.name).length }));
 ---
-<BaseLayout title="Patterns" description="The core data-structure & algorithm patterns, each with a blurb and an interactive visualization." wide>
+<BaseLayout title="Patterns" description="The core data-structure & algorithm patterns, with concise explanations and grouped problems." wide>
   <header class="mb-6">
     <h1 class="text-3xl font-bold">Patterns</h1>
-    <p class="muted mt-1">The 18 NeetCode roadmap categories. Each bundles its problems and an interactive visualization.</p>
+    <p class="muted mt-1">The 18 NeetCode roadmap categories, organized by problem-solving technique.</p>
   </header>
   <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
     {cards.map((p) => (
@@ -19,7 +19,6 @@ const cards = PATTERNS.map((p) => ({ ...p, count: getProblemsByPattern(p.name).l
           <span class="badge badge-tag">{p.count}</span>
         </div>
         <p class="mt-1.5 text-sm muted">{p.blurb}</p>
-        {p.vizIds.length > 0 && <p class="mt-2 text-xs" style="color: var(--accent);">▶ {p.vizIds.length} visualization{p.vizIds.length > 1 ? "s" : ""}</p>}
       </a>
     ))}
   </div>

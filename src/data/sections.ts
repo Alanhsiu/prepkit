@@ -27,7 +27,7 @@ export const SECTIONS: SectionMeta[] = [
   {
     slug: "coding",
     title: "Coding",
-    blurb: "DSA problems, NeetCode 150, patterns, visualizations, and an in-browser runner.",
+    blurb: "DSA problems, NeetCode 150, patterns, and an in-browser runner.",
     icon: "</>",
     order: 1,
     kind: "coding",
